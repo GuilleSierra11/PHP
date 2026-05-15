@@ -1,0 +1,289 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Nosecaen S.L.",
+        "description": "API REST para la gestion de clientes de Nosecaen S.L.",
+        "contact": {
+            "email": "admin@nosecaen.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost/proyectophp/proyecto/public",
+            "description": "Servidor local XAMPP"
+        }
+    ],
+    "paths": {
+        "/api/v1/clientes": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Lista todos los clientes",
+                "operationId": "2b5e801f5a8f86d56e8c8985a94019b5",
+                "responses": {
+                    "200": {
+                        "description": "Lista de clientes obtenida correctamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Cliente"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Crea un nuevo cliente",
+                "operationId": "5335dcd0b2f854522e19b67d472212ea",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "cif",
+                                    "nombre"
+                                ],
+                                "properties": {
+                                    "cif": {
+                                        "type": "string",
+                                        "example": "B12345678"
+                                    },
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Empresa S.L."
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "example": "900000000"
+                                    },
+                                    "correo": {
+                                        "type": "string",
+                                        "example": "empresa@email.com"
+                                    },
+                                    "cuenta_corriente": {
+                                        "type": "string",
+                                        "example": "ES9121000418450200051332"
+                                    },
+                                    "pais": {
+                                        "type": "string",
+                                        "example": "Espana"
+                                    },
+                                    "moneda": {
+                                        "type": "string",
+                                        "example": "EUR"
+                                    },
+                                    "importe_cuota": {
+                                        "type": "number",
+                                        "example": 150
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Cliente creado correctamente"
+                    },
+                    "422": {
+                        "description": "Datos no validos"
+                    }
+                }
+            }
+        },
+        "/api/v1/clientes/{id}": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtiene un cliente por ID",
+                "operationId": "2faa9a222aa9e4d4675d9a4734eaf3f8",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Cliente"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Actualiza un cliente",
+                "operationId": "1fb54ef1089670c3324474dca6e2588a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "cif",
+                                    "nombre"
+                                ],
+                                "properties": {
+                                    "cif": {
+                                        "type": "string"
+                                    },
+                                    "nombre": {
+                                        "type": "string"
+                                    },
+                                    "telefono": {
+                                        "type": "string"
+                                    },
+                                    "correo": {
+                                        "type": "string"
+                                    },
+                                    "pais": {
+                                        "type": "string"
+                                    },
+                                    "moneda": {
+                                        "type": "string"
+                                    },
+                                    "importe_cuota": {
+                                        "type": "number"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Cliente actualizado correctamente"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos no validos"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Da de baja un cliente",
+                "operationId": "abae92e864b6e3631f0502862ac2d62f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Cliente dado de baja correctamente"
+                    },
+                    "404": {
+                        "description": "Cliente no encontrado"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Cliente": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "cif": {
+                        "type": "string",
+                        "example": "B12345678"
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "example": "Empresa S.L."
+                    },
+                    "telefono": {
+                        "type": "string",
+                        "example": "900000000"
+                    },
+                    "correo": {
+                        "type": "string",
+                        "example": "empresa@email.com"
+                    },
+                    "cuenta_corriente": {
+                        "type": "string",
+                        "example": "ES9121000418450200051332"
+                    },
+                    "pais": {
+                        "type": "string",
+                        "example": "Espana"
+                    },
+                    "moneda": {
+                        "type": "string",
+                        "example": "EUR"
+                    },
+                    "importe_cuota": {
+                        "type": "number",
+                        "example": 150
+                    },
+                    "activo": {
+                        "type": "integer",
+                        "example": 1
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Clientes",
+            "description": "Clientes"
+        }
+    ]
+}

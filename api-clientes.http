@@ -1,0 +1,72 @@
+### API REST - Clientes - Nosecaen S.L.
+### Usar con la extensión REST Client de VSCode
+### Instalar: https://marketplace.visualstudio.com/items?itemName=humao.rest-client
+
+@base = http://localhost/proyectophp/proyecto/public
+@csrf = PON_AQUI_TU_CSRF_TOKEN
+
+###############################################
+# GET - Listar todos los clientes
+###############################################
+GET {{base}}/api/v1/clientes
+Accept: application/json
+
+###
+
+###############################################
+# GET - Obtener un cliente por ID
+###############################################
+GET {{base}}/api/v1/clientes/1
+Accept: application/json
+
+###
+
+###############################################
+# POST - Crear un nuevo cliente
+###############################################
+POST {{base}}/api/v1/clientes
+Content-Type: application/json
+Accept: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{
+    "cif": "B99999999",
+    "nombre": "Nueva Empresa S.L.",
+    "telefono": "912345678",
+    "correo": "nueva@empresa.com",
+    "cuenta_corriente": "ES9121000418450200051332",
+    "pais": "España",
+    "moneda": "EUR",
+    "importe_cuota": 200.00
+}
+
+###
+
+###############################################
+# PUT - Actualizar un cliente
+###############################################
+PUT {{base}}/api/v1/clientes/1
+Content-Type: application/json
+Accept: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{
+    "cif": "B12345678",
+    "nombre": "Empresa Actualizada S.L.",
+    "telefono": "911000002",
+    "correo": "actualizada@empresa.com",
+    "pais": "España",
+    "moneda": "EUR",
+    "importe_cuota": 175.00
+}
+
+###
+
+###############################################
+# DELETE - Dar de baja un cliente
+###############################################
+DELETE {{base}}/api/v1/clientes/1
+Accept: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+###
